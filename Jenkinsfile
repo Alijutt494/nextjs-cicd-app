@@ -16,10 +16,14 @@ environment {
         bat 'npm run build'
       }
     }
-    stage('deploy') {
-      steps {
-        bat 'npx vercel --prod --token $VERCEL_TOKEN'
-      }
-    }
+ stage('deploy') {
+  steps {
+    // Remove any broken or outdated Vercel config
+    bat 'if exist .vercel rmdir /s /q .vercel'
+
+    // Deploy to Vercel
+    bat 'npx vercel --prod --yes --token = %VERCEL_TOKEN%'
+  }
+}
   }
 }
