@@ -11,7 +11,12 @@ pipeline {
         bat 'npm install'
       }
     }
-
+    stage('test') {
+      steps {
+        echo 'test stage'
+        bat 'npm test'
+      }
+    }
     stage('build') {
       steps {
         bat 'npm run build'
