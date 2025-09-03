@@ -1,33 +1,30 @@
 pipeline {
-  agent any
+    agent any
 
-  environment {
-    VERCEL_TOKEN = credentials('vercel-token')
-  }
-
-  stages {
-    stage('install') {
-      steps {
-        bat 'npm install'
-      }
-    }
-    stage('test') {
-      steps {
-        echo 'test stage'
-        bat 'npm test'
-      }
-    }
-    stage('build') {
-      steps {
-        bat 'npm run build'
-      }
+    environment {
+        VERCEL_TOKEN = credentials('vercel_token')
     }
 
-    stage('deploy') {
-      steps {
-        bat 'if exist .vercel rmdir /s /q .vercel'
-        bat 'npx vercel deploy --prod --yes --confirm --token %VERCEL_TOKEN% --scope Ali-projects --project cicd-nodejs'
-      }
+    stages {
+        stage('Install') {
+            steps {
+                bat 'npm install'
+            }
+        }
+        stage('Test') {
+            steps {
+                echo 'Skipping tests: - no test script found'
+            }
+        }
+        stage('Build') {
+            steps {
+                bat 'npm run build'
+            }
+        }
+        stage('Deploy') {
+            steps {
+                bat 'npx vercel --prod --yes --token=%VERCEL_TOKEN%'
+            }
+        }
     }
-  }
 }
